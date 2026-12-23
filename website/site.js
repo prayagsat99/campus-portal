@@ -68,23 +68,25 @@ document.addEventListener('click', (e) => { if (mega.open && (!mega.contains(e.t
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mega.open) { mega.open = false; mega.querySelector('summary').focus(); } });
 mega.addEventListener('focusout', (e) => { if (e.relatedTarget && !mega.contains(e.relatedTarget)) mega.open = false; });
 
-// The donation message appears by itself only after the site has helped: a download, or the end of a fourth manual page.
-// "Not now" keeps it away for 30 days, and choosing to donate for a year. Nothing is sent anywhere.
+// The donation message opens by itself once in each visit, a few seconds after someone arrives. After a click on Donate
+// it stays away for a year. Both are remembered in the visitor's own browser, and nothing is sent anywhere.
 const ask = $('#ask');
 if (ask) {
-  const DAY = 864e5, store = { get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window */ } } };
-  const quiet = (days) => store.set('ask-after', Math.max(store.get('ask-after') || 0, Date.now() + days * DAY));
-  const open = (title) => { if (title) $('#ask-t').textContent = title; ask.showModal(); };
-  const offer = (title) => { if (Date.now() > (store.get('ask-after') || 0) && !$('dialog[open]') && !mega.open) open(title); };
-  ask.addEventListener('close', () => quiet(30)); ask.addEventListener('click', (e) => { if (e.target === ask) ask.close(); });
+  const WAIT = 10e3, YEAR = 365 * 864e5, read = (box, k) => { try { return Number(box()[k]) || 0; } catch { return 0; } }, keep = (box, k, v) => { try { box()[k] = v; } catch { /* storage is switched off */ } };
+  const visit = () => sessionStorage, always = () => localStorage;
+  let shown = read(visit, 'asked') > 0; const began = read(visit, 'began') || Date.now(); keep(visit, 'began', began);
+  const open = (title) => { if (title) $('#ask-t').textContent = title; shown = true; keep(visit, 'asked', 1); if (!ask.open) ask.showModal(); };
+  const offer = (title) => {
+    if (shown || Date.now() < read(always, 'gave-until')) return;
+    // Wait while someone is typing, reading the menu or looking at a larger picture.
+    if (document.hidden || $('dialog[open]') || mega.open || document.activeElement?.matches('input,textarea,select')) return void setTimeout(offer, 4000, title);
+    open(title);
+  };
+  setTimeout(offer, Math.max(1500, began + WAIT - Date.now()));
+  ask.addEventListener('click', (e) => { if (e.target === ask) ask.close(); });
   document.addEventListener('click', (e) => {
-    if (e.target.closest('[data-paid]')) { quiet(365); ask.close(); } else if (e.target.closest('[data-got]')) setTimeout(offer, 2500, 'Your download has started');
+    if (e.target.closest('[data-paid]')) { keep(always, 'gave-until', Date.now() + YEAR); ask.close(); } else if (e.target.closest('[data-got]')) setTimeout(offer, 2500, 'Your download has started');
     else if (e.target.closest('[data-donate]') && !e.ctrlKey && !e.metaKey) { e.preventDefault(); mega.open = false; open('Keep it free for the next student'); }
   });
   $('[data-share]').addEventListener('click', async (e) => { try { await navigator.clipboard.writeText(root.href); e.target.textContent = 'Link copied'; } catch { e.target.textContent = root.href; } });
-  const end = $('.manual .turn');
-  if (end) {
-    const seen = new Set(store.get('pages-read') || []);
-    new IntersectionObserver(([x], io) => { if (!x.isIntersecting || scrollY < 200) return; io.disconnect(); seen.add(location.pathname); store.set('pages-read', [...seen].slice(-10)); if (seen.size >= 4) setTimeout(offer, 1200, 'Is the manual helping?'); }).observe(end);
-  }
 }

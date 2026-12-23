@@ -5,7 +5,7 @@ This page explains what happens to your information on this website, in the live
 ## This website
 
 - **No cookies.** The website doesn’t set any.
-- **A note in your own browser.** It remembers which manual pages you finished and when you last closed the donation message, so that you aren’t asked too often. This stays on your device and is never sent to me. You can remove it by clearing the website’s data in your browser.
+- **A note in your own browser.** It remembers that you have seen the donation message, so that it opens only once in each visit. If you choose to donate, it remembers that for a year. This stays on your device and is never sent to me. You can remove it by clearing the website’s data in your browser.
 - **What you type.** The manual’s search and the “Make it your own” preview work inside your browser. What you type there isn’t sent anywhere.
 - **The hosting company.** Like every website, this one runs on a hosting company’s servers. The company may record technical details such as your IP address and the pages requested, to keep the service safe. Its own privacy policy covers this.
 

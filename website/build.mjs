@@ -83,13 +83,13 @@ function footer(up) {
 <div><b>Help</b><ul>${li('docs/', 'Manual')}${li('docs/troubleshooting/', 'Troubleshooting')}${site.contactEmail ? li('contact/', 'Contact') + li('contact/#custom-work', 'Custom work') : ''}${site.sourceUrl ? `<li><a href="${site.sourceUrl}" ${out}>Source code</a></li>` : ''}</ul></div>
 <p class="small-print">Provided as it is, without a guarantee. Whoever runs a copy is responsible for it and its data. <a href="${up}terms/">Terms and disclaimer</a> <a href="${up}privacy/">Privacy</a></p></div></footer>`;
 }
-/** Shown by site.js only after the site has helped: a finished download or several manual pages. See "Donations" in the README. */
+/** Shown by site.js once in each visit. See "Donations" in the README. */
 function donateBox(up) {
   if (!site.donateUrl) return '';
   return `<dialog class="ask" id="ask" aria-labelledby="ask-t"><form method="dialog"><button class="shut" aria-label="Close">${icon('x', up)}</button></form><div class="ask-art">${icon('graduation-cap', up)}<svg class="link" viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h52M48 1l6 5-6 5"/></svg>${icon('heart', up)}<svg class="link" viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h52M48 1l6 5-6 5"/></svg>${icon('users', up)}</div>
 <div class="ask-in"><h2 id="ask-t">Keep it free for the next student</h2><p id="ask-why">${esc(site.name)} grew out of a student’s own college project. It is free, with no ads and no sign-up. If it helped you, you can help the next person.</p>
 <ul>${DONATE_FOR.map(([i, t]) => `<li>${icon(i, up)}${t}</li>`).join('')}</ul>
-<div class="btns"><a class="btn primary" href="${site.donateUrl}" ${out} data-paid>${icon('heart', up)}Donate with PayPal</a><form method="dialog"><button class="btn">Not now</button></form></div><p class="tiny">Any amount you like, in US dollars. PayPal opens in a new tab and handles the payment. Donations are voluntary (<a href="${up}terms/#payments-and-donations">terms</a>).</p>
+<div class="btns"><a class="btn primary" href="${site.donateUrl}" ${out} data-paid>${icon('heart', up)}Donate with PayPal</a><form method="dialog"><button class="btn">Close</button></form></div><p class="tiny">Any amount you like, in US dollars. PayPal opens in a new tab and handles the payment. Donations are voluntary (<a href="${up}terms/#payments-and-donations">terms</a>).</p>
 <p class="tiny">Can’t donate? That’s fine. <button type="button" class="linky" data-share>Copy the link for a classmate</button></p></div></dialog>`;
 }
 /** Wraps a page body with the head, header and footer. path: '' for home, 'docs/x/' for others. */

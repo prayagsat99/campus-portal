@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://college-campus-portal.netlify.app/"><img src="https://raw.githubusercontent.com/prayagsat99/campus-portal/main/website/static/og.jpg" alt="Campus Portal, a free college management system with full source code" width="820"></a>
+<a href="https://campusportal.prayagsat.com/"><img src="https://raw.githubusercontent.com/prayagsat99/campus-portal/main/website/static/og.jpg" alt="Campus Portal, a free college management system with full source code" width="820"></a>
 
 # Campus Portal
 
@@ -14,7 +14,7 @@ Notes, printing, canteen orders, complaints and class elections, for eight kinds
 [![One dependency](https://img.shields.io/badge/dependencies-1-0b6b57)](package.json)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-a8325e)](CONTRIBUTING.md)
 
-[**Website**](https://college-campus-portal.netlify.app/) · [**Download**](https://college-campus-portal.netlify.app/download/) · [**Manual**](https://college-campus-portal.netlify.app/docs/) · [**Project guide**](https://college-campus-portal.netlify.app/docs/mini-project/) · [**Donate**](https://www.paypal.com/ncp/payment/XZCRAH9GC96HN)
+[**Website**](https://campusportal.prayagsat.com/) · [**Download**](https://campusportal.prayagsat.com/download/) · [**Manual**](https://campusportal.prayagsat.com/docs/) · [**Project guide**](https://campusportal.prayagsat.com/docs/mini-project/) · [**Donate**](https://www.paypal.com/ncp/payment/XZCRAH9GC96HN)
 
 </div>
 
@@ -42,13 +42,13 @@ Staff share notes. Students order prints and canteen food, raise complaints and 
 
 ## Doing a college project?
 
-Learn from the [project guide](https://college-campus-portal.netlify.app/docs/mini-project/), then add your own layers on top. It covers the ER diagram, how the code fits together, viva questions and ideas for extensions.
+Learn from the [project guide](https://campusportal.prayagsat.com/docs/mini-project/), then add your own layers on top. It covers the ER diagram, how the code fits together, viva questions and ideas for extensions.
 
 ## Start
 
 You need [Node.js](https://nodejs.org) 22.13 or newer.
 
-**From the [download zip](https://college-campus-portal.netlify.app/download/):** unzip it, then double-click `start-windows.bat`, or run `sh start-mac-linux.command`.
+**From the [download zip](https://campusportal.prayagsat.com/download/):** unzip it, then double-click `start-windows.bat`, or run `sh start-mac-linux.command`.
 
 **From the source code:**
 
@@ -184,7 +184,7 @@ npm run shots    # retakes every screenshot (needs Edge or Chrome)
 | `contactEmail` | Public address for doubts, module requests and support. Turns on the contact page |
 | `donateUrl` | Donation page |
 
-**Donations.** The donation message opens by itself only after a download or at the end of a fourth manual page. “Not now” keeps it away for 30 days; choosing to donate, for a year. This is remembered in the visitor’s own browser and nothing is sent anywhere.
+**Donations.** The donation message opens by itself once in each visit, about ten seconds after someone arrives. After a click on Donate it stays away for a year. This is remembered in the visitor’s own browser and nothing is sent anywhere.
 
 `website/dist` works on any static host, including in a sub-folder. `.github/workflows/website.yml` publishes it to GitHub Pages when you start it by hand.
 
@@ -200,6 +200,6 @@ Feel free to contribute, so that we can keep all the systems up and running smoo
 
 ## Licence
 
-[MIT](LICENSE). The software comes as it is, without a guarantee, and whoever runs a copy is responsible for it and its data. See the [terms and disclaimer](https://college-campus-portal.netlify.app/terms/).
+[MIT](LICENSE). The software comes as it is, without a guarantee, and whoever runs a copy is responsible for it and its data. See the [terms and disclaimer](https://campusportal.prayagsat.com/terms/).
 
 Third-party assets are listed in [CREDITS.md](CREDITS.md).
