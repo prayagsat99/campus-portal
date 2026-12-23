@@ -145,6 +145,9 @@ article th,article td{text-align:left;vertical-align:top;padding:.6rem 1rem .6re
 .top nav>a.hot{display:inline-flex;align-items:center;gap:.45rem;background:var(--tint);color:var(--deep);font-weight:640;margin-inline:.3rem}.top nav>a.hot:hover{background:#d3e7e1}.top nav>a.gh span{display:none}
 .foot{border-top:1px solid var(--line);background:var(--bg);margin-top:5rem;font-size:1rem}.foot .wrap{padding-block:2.75rem;display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:1.75rem 2.5rem}.foot ul{list-style:none}.foot li a{display:inline-block;padding:.3rem 0}.foot .also{margin-top:.6rem}
 
+.small-print{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1.1rem;color:var(--soft);font-size:.9375rem}.small-print a{display:inline-block;margin-left:.6rem;padding:.3rem 0}
+.legal article{max-width:46rem}
+
 /* Home infographics */
 .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.5rem;margin-top:2.25rem}
 .feature{display:flex;flex-direction:column;background:var(--t);border-radius:16px;padding:1.4rem}

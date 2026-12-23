@@ -6,12 +6,13 @@ import { execFileSync } from 'node:child_process';
 import { marked } from 'marked';
 import { DIAGRAMS } from './diagrams.mjs';
 import { sprite, useSprite, icon, scene, flow } from './art.mjs';
-import { home, download, demo, contact, notFoundPage, FEATURES, ROLES, ROADMAP, DONATE_FOR } from './pages.mjs';
+import { home, download, demo, contact, legal, notFoundPage, FEATURES, ROLES, ROADMAP, DONATE_FOR } from './pages.mjs';
 
 const here = import.meta.dirname, root = join(here, '..'), dist = join(here, 'dist'), read = (p) => readFileSync(p, 'utf8');
 const site = JSON.parse(read(join(here, 'site.config.json')));
 for (const [k, e] of [['siteUrl', 'SITE_URL'], ['demoUrl', 'DEMO_URL'], ['sourceUrl', 'SOURCE_URL'], ['developerUrl', 'DEVELOPER_URL'], ['donateUrl', 'DONATE_URL']]) { site[k] = (process.env[e] || site[k] || '').replace(/\/+$/, ''); if (site[k] && !/^https?:\/\//.test(site[k])) throw new Error(`${k} must start with https://`); }
 site.contactEmail = process.env.CONTACT_EMAIL || site.contactEmail || ''; if (site.contactEmail && !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(site.contactEmail)) throw new Error('contactEmail is not an email address');
+site.legalDate = new Date(`${site.legalUpdated}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 site.version = JSON.parse(read(join(root, 'package.json'))).version;
 
 rmSync(dist, { recursive: true, force: true }); mkdirSync(join(dist, 'downloads'), { recursive: true });
@@ -51,7 +52,7 @@ function render(md, up) {
   md = md.replace(/^!flow (\w+)\n((?:\d+\. .*\n?)+)/gm, (_, c, list) => hold(flow(list.trim().split('\n').map((l) => l.replace(/^\d+\. /, '').split(' | ').map((x) => marked.parseInline(x))), c)));
   let out = marked.parse(md, { gfm: true });
   out = out.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, l, t) => { let id = slug(t); while (heads.some((h) => h.id === id)) id += '-2'; heads.push({ l: +l, id, t: t.replace(/<[^>]+>/g, '') }); return `<h${l} id="${id}"><a href="#${id}">${t}</a></h${l}>`; });
-  out = out.replace(/<blockquote>\s*<p><strong>(Tip|Note|Warning|Important)\.?<\/strong>/g, (_, k) => `<blockquote class="call ${k.toLowerCase()}"><p><strong>${k}.</strong>`);
+  out = out.replace(/<blockquote>\s*<p><strong>(Tip|Note|Warning|Important|In short)\.?<\/strong>/g, (_, k) => `<blockquote class="call ${k.toLowerCase().replace(' ', '-')}"><p><strong>${k}.</strong>`);
   out = out.replace(/<table>/g, '<div class="scroll" tabindex="0" role="group" aria-label="Table"><table>').replace(/<\/table>/g, '</table></div>').replace(/<th(?=[ >])/g, '<th scope="col"');
   out = out.replace(/<div data-x="(\d+)"><\/div>/g, (_, i) => blocks[i]);
   // Links are written from the site root (/docs/...), then made relative so the site works in any folder.
@@ -78,7 +79,8 @@ function footer(up) {
   return `<footer class="foot"><div class="wrap"><div><p><b>${esc(site.name)}</b> is free, open source software under the MIT licence.</p>${site.developerUrl || site.donateUrl ? `<p class="also">${gh(up)}${give(up)}</p>` : ''}</div>
 <div><b>Start</b><ul>${li('download/', 'Download')}${li('docs/install-windows/', 'Install on Windows')}${li('docs/install-mac-linux/', 'Install on Mac or Linux')}${li('demo/', 'Demo accounts')}</ul></div>
 <div><b>Projects</b><ul>${li('docs/mini-project/', 'Project guide')}${li('docs/database/', 'ER diagram')}${li('docs/viva-questions/', 'Viva questions')}${li('docs/project-ideas/', 'Extension ideas')}${li('docs/branding/', 'Make it your own')}</ul></div>
-<div><b>Help</b><ul>${li('docs/', 'Manual')}${li('docs/troubleshooting/', 'Troubleshooting')}${site.contactEmail ? li('contact/', 'Contact') + li('contact/#custom-work', 'Custom work') : ''}${site.sourceUrl ? `<li><a href="${site.sourceUrl}" ${out}>Source code</a></li>` : ''}</ul></div></div></footer>`;
+<div><b>Help</b><ul>${li('docs/', 'Manual')}${li('docs/troubleshooting/', 'Troubleshooting')}${site.contactEmail ? li('contact/', 'Contact') + li('contact/#custom-work', 'Custom work') : ''}${site.sourceUrl ? `<li><a href="${site.sourceUrl}" ${out}>Source code</a></li>` : ''}</ul></div>
+<p class="small-print">Provided as it is, without a guarantee. Whoever runs a copy is responsible for it and its data. <a href="${up}terms/">Terms and disclaimer</a> <a href="${up}privacy/">Privacy</a></p></div></footer>`;
 }
 /** Shown by site.js only after the site has helped: a finished download or several manual pages. See "Donations" in the README. */
 function donateBox(up) {
@@ -86,7 +88,7 @@ function donateBox(up) {
   return `<dialog class="ask" id="ask" aria-labelledby="ask-t"><form method="dialog"><button class="shut" aria-label="Close">${icon('x', up)}</button></form><div class="ask-art">${icon('graduation-cap', up)}<svg class="link" viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h52M48 1l6 5-6 5"/></svg>${icon('heart', up)}<svg class="link" viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h52M48 1l6 5-6 5"/></svg>${icon('users', up)}</div>
 <div class="ask-in"><h2 id="ask-t">Keep it free for the next student</h2><p id="ask-why">${esc(site.name)} grew out of a student’s own college project. It is free, with no ads and no sign-up. If it helped you, you can help the next person.</p>
 <ul>${DONATE_FOR.map(([i, t]) => `<li>${icon(i, up)}${t}</li>`).join('')}</ul>
-<div class="btns"><a class="btn primary" href="${site.donateUrl}" ${out} data-paid>${icon('heart', up)}Donate with PayPal</a><form method="dialog"><button class="btn">Not now</button></form></div><p class="tiny">Any amount you like, in US dollars. PayPal opens in a new tab and handles the payment.</p>
+<div class="btns"><a class="btn primary" href="${site.donateUrl}" ${out} data-paid>${icon('heart', up)}Donate with PayPal</a><form method="dialog"><button class="btn">Not now</button></form></div><p class="tiny">Any amount you like, in US dollars. PayPal opens in a new tab and handles the payment. Donations are voluntary (<a href="${up}terms/#payments-and-donations">terms</a>).</p>
 <p class="tiny">Can’t donate? That’s fine. <button type="button" class="linky" data-share>Copy the link for a classmate</button></p></div></dialog>`;
 }
 /** Wraps a page body with the head, header and footer. path: '' for home, 'docs/x/' for others. */
@@ -140,6 +142,7 @@ writeFileSync(join(dist, 'search.json'), JSON.stringify(search));
 // ---- Home, download, demo
 const tools = { site, shot, esc, render, icon, scene, out };
 write('', home(tools)); write('download/', download(tools, crumbs)); write('demo/', demo(tools, crumbs)); if (site.contactEmail) write('contact/', contact(tools, crumbs));
+for (const l of ['terms', 'privacy']) write(`${l}/`, legal(tools, crumbs, l, read(join(here, 'legal', `${l}.md`)).replaceAll('\r\n', '\n')));
 write('', { ...notFoundPage(tools), file: '404.html', index: false });
 
 if (site.siteUrl) writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${site.siteUrl}/${p}</loc><lastmod>${site.updated}</lastmod></url>`).join('\n')}\n</urlset>\n`);

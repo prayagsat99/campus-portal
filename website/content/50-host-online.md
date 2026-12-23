@@ -9,6 +9,8 @@ For real use, the portal needs one small server that keeps its files. This page 
 
 > **Important.** Many free hosts delete files when an app restarts. The portal keeps its database in a file, so on those hosts you would lose your data. They are fine for a [public demo](/docs/host-demo/), not for a real portal.
 
+> **Note.** Once real people use it, your institution is responsible for their data. Tell them what you store and why, follow the privacy law that applies to you, and read the [terms and disclaimer](/terms/).
+
 ## What you need
 
 - A server with a permanent disk. 1 GB of memory is plenty. Any low-cost virtual server works, and some companies have a free tier. Check their current terms.

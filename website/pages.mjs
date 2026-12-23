@@ -45,6 +45,7 @@ const QA = [
   ['Is there real data in it?', 'No. Every person, order and complaint in the demo is made up. One button deletes all of it when you want to start with your own data.'],
   ['Can it take real payments?', 'Not as it comes. Online payment is a labelled demo and no money moves. Cash on collection works. The manual explains how a developer can connect a payment provider.'],
   ['Can a real college use it?', 'Yes, for one college on one server. Start fresh, use HTTPS, and keep backups. The manual covers each step.'],
+  ['Who is responsible if something goes wrong?', 'Whoever runs the copy. The software is free and comes as it is, without a guarantee, so a college that uses it is responsible for its own server, data, backups and decisions. The terms page explains this in plain words.'],
 ];
 const BRANDS = [['Green', 1], ['Blue', 2], ['Maroon', 3], ['Brown', 4], ['Purple', 5], ['Charcoal', 6]];
 const brandSection = (s, up, icon) => `<section class="band" id="brand"><div class="wrap"><h2>Make it your own</h2><p class="intro">The portal is white label. Put your college or project name on it, add your logo and pick a colour, all from the Settings page and without code. Try it here:</p>
@@ -116,7 +117,7 @@ export const download = ({ site: s, render }, crumbs) => ({
   description: `Download ${s.name} ${s.version}, a free college management system in Node.js and SQLite. One ${s.zipSize} zip for Windows, Mac and Linux with source code and demo data.`,
   data: [crumbs([['Home', ''], ['Download', 'download/']])],
   body: (up) => `<main id="main" class="wrap page"><h1>Download ${s.name}</h1><p class="lead">One zip with the full source code, demo data and starters for Windows, Mac and Linux. No account or email needed.</p>
-<div class="get"><h2>Version ${s.version}</h2><div class="btns"><a class="btn primary" href="${up}downloads/${s.zip}" download data-got>Download the zip (${s.zipSize})</a>${s.sourceUrl ? `<a class="btn" href="${s.sourceUrl}" rel="noopener">View the source code</a>` : ''}</div><p>You also need <a href="https://nodejs.org/en/download" rel="noopener">Node.js</a> 22.13 or newer. Choose the LTS version.</p><p class="sum">SHA-256: ${s.sha}</p></div>
+<div class="get"><h2>Version ${s.version}</h2><div class="btns"><a class="btn primary" href="${up}downloads/${s.zip}" download data-got>Download the zip (${s.zipSize})</a>${s.sourceUrl ? `<a class="btn" href="${s.sourceUrl}" rel="noopener">View the source code</a>` : ''}</div><p>You also need <a href="https://nodejs.org/en/download" rel="noopener">Node.js</a> 22.13 or newer. Choose the LTS version.</p><p>Free to use under the MIT licence, without a guarantee. See the <a href="${up}terms/">terms and disclaimer</a>.</p><p class="sum">SHA-256: ${s.sha}</p></div>
 <ol class="steps">${['Install Node.js', 'Extract the zip', 'Double-click to start'].map((t, i) => `<li>${stepArt(i)}<h2>${t}</h2></li>`).join('')}</ol>
 <div class="oses"><section><h2>Windows</h2><ol><li>Install Node.js.</li><li>Right-click the zip and choose <b>Extract All</b>.</li><li>Open the <b>campus-portal</b> folder and double-click <b>start-windows.bat</b>.</li></ol><p><a href="${up}docs/install-windows/">Windows guide</a></p></section>
 <section><h2>Mac and Linux</h2><ol><li>Install Node.js.</li><li>Unzip the file and open a terminal in the <b>campus-portal</b> folder.</li><li>Run the starter:</li></ol><pre><code>sh start-mac-linux.command</code></pre><p><a href="${up}docs/install-mac-linux/">Mac and Linux guide</a></p></section>
@@ -160,7 +161,16 @@ export const contact = ({ site: s, icon }, crumbs) => ({
 <div class="panels">${ASKS.map(([c, i, t, d, subject, lines, button, [a, h, l]]) => `<section class="feature c-${c}"><h2>${icon(i, up, 'chip')}${t}</h2><p>${d}</p><p class="hint">${a} <a href="${up}${h}">${l}</a>.</p><a class="btn solid" href="${mail(s, subject, lines)}">${icon('mail', up)}${button}</a></section>`).join('')}</div>
 ${hire(s, up, icon)}
 <p class="lead">No email app on this device? Write to <b class="addr">${s.contactEmail}</b> <button type="button" class="linky" data-copy="${s.contactEmail}">Copy the address</button></p>
-<p class="lead">Please never send passwords, activation codes or real student records.</p></main>`,
+<p class="lead">Please never send passwords, activation codes or real student records. See the <a href="${up}privacy/">privacy page</a>.</p></main>`,
+});
+
+const LEGAL = {
+  terms: ['Terms and disclaimer', 'Terms of Use and Disclaimer', 'The terms for using this free college management system, its demo and downloads: no guarantee, who is responsible for a copy, donations and custom work.'],
+  privacy: ['Privacy', 'Privacy Policy', 'What happens to your information on this website and in the live demo: no tracking or analytics, temporary demo data, and how emails and donations are handled.'],
+};
+export const legal = ({ site: s, render }, crumbs, id, md) => ({
+  title: `${LEGAL[id][1]} | ${s.name}`, description: LEGAL[id][2], data: [crumbs([['Home', ''], [LEGAL[id][0], `${id}/`]])],
+  body: (up) => `<main id="main" class="wrap page legal"><article><h1>${LEGAL[id][0]}</h1>${render(md, up).html}${s.contactEmail ? `<h2>Questions</h2><p>Write to <a href="mailto:${s.contactEmail}">${s.contactEmail}</a>.</p>` : ''}<p>See also: ${id === 'terms' ? `<a href="${up}privacy/">Privacy</a>` : `<a href="${up}terms/">Terms and disclaimer</a>`}</p></article></main>`,
 });
 
 export const notFoundPage = ({ site: s }) => ({
