@@ -88,7 +88,7 @@ const doc = (ctx, title, body, cls) => html`<!doctype html>
 <script type="module" src="${asset('app.js')}"></script></head><body class="${cls}">${body}</body></html>`;
 
 /** Shown on every page of a public demo (PUBLIC_DEMO=true). */
-const demoNote = (ctx) => config.publicDemo && html`<div class="demo-bar">${icon('info')}<p>This demo is your own private copy, deleted after an hour without use. Please don’t enter real personal details.${config.siteUrl && html` <a href="${config.siteUrl}">About and download</a>`}</p>${ctx.user && post('/demo/reset', button('Reset demo', { kind: 'small' }))}</div>`;
+const demoNote = (ctx) => config.publicDemo && html`<div class="demo-bar">${icon('info')}<p>This demo is your own private copy, deleted after 30 minutes without use and after 3 hours at the latest. Please don’t enter real personal details.${config.siteUrl && html` <a href="${config.siteUrl}">About and download</a>`}</p>${ctx.user && post('/demo/reset', button('Reset demo', { kind: 'small' }))}</div>`;
 const flash = (ctx) => ctx.flash && html`<div class="note ${ctx.flash[0] === 'ok' ? 'good' : 'bad'} flash" role="status">${icon(ctx.flash[0] === 'ok' ? 'circle-check' : 'circle-alert')}<p>${ctx.flash[1]}</p></div>`;
 export const brandMark = (s) => html`${s.logo ? html`<img class="logo" src="${mediaUrl(s.logo)}" alt="" width="36" height="36">` : html`<span class="logo" aria-hidden="true">${icon('graduation-cap')}</span>`}<span>${s.name}</span>`;
 

@@ -52,7 +52,7 @@ Under **Modules**, the administrator can switch Notes, Printing, Canteen, Compla
 
 ### Public demo
 
-Set `PUBLIC_DEMO=true` to host a try-it-out demo. Each visitor gets a private copy of the sample data, deleted after an hour without use. Never use this for a real college.
+Set `PUBLIC_DEMO=true` to host a try-it-out demo. Each visitor gets a private copy of the sample data, deleted after 30 minutes without use and after 3 hours at the latest. At most 100 copies exist at once, with 3 uploaded files each and 50 MB of files in total. Never use this for a real college.
 
 ### Payments are a demo
 

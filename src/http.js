@@ -168,11 +168,11 @@ export function createServer({ renderError }) {
       }
       await send(ctx, await handler(ctx));
     } catch (e) {
-      const status = e.status || 500;
-      if (status === 500) console.error(new Date().toISOString(), req.method, req.url.split('?')[0], e);
+      const full = e.errcode === 13, status = full ? 507 : e.status || 500; // 13 is SQLite's “database or disk is full”
+      if (status === 500 || (full && !config.publicDemo)) console.error(new Date().toISOString(), req.method, req.url.split('?')[0], e);
       if (res.headersSent) return res.destroy();
       if (status === 413) res.setHeader('connection', 'close');
-      await send(ctx, { status, body: renderError(ctx, status, status === 500 ? 'Something went wrong on our side. Please try again.' : e.message) });
+      await send(ctx, { status, body: renderError(ctx, status, full ? config.publicDemo ? 'This demo is full. Choose Reset demo to start again.' : 'There is no space left to save this. Please tell the administrator.' : status === 500 ? 'Something went wrong on our side. Please try again.' : e.message) });
     }
   };
   return http.createServer(config.publicDemo ? (req, res) => demoScope(req, res, handle) : handle);

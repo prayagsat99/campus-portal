@@ -3,7 +3,7 @@ title: Host a public demo for free
 nav: Host a public demo
 summary: Every visitor gets a private copy of the sample data.
 group: Host it online
-description: Host a public demo of the college management system on a free Node.js host. Demo mode gives each visitor a private copy that is deleted after an hour.
+description: Host a public demo of the college management system on a free Node.js host. Demo mode gives each visitor a private copy that is soon deleted.
 ---
 Demo mode lets anyone try the portal, with no risk to others. It suits a portfolio, a viva or a project page.
 
@@ -11,9 +11,20 @@ Demo mode lets anyone try the portal, with no risk to others. It suits a portfol
 
 - Each visitor gets a private copy of the sample data when they first sign in.
 - Nobody sees what another visitor typed.
-- A copy is deleted after one hour without use.
-- Uploads are limited to 1 MB, and to 10 for each copy.
+- A copy is deleted after 30 minutes without use, and after 3 hours in any case.
+- Closing the browser normally ends the visit. The next one starts fresh.
+- **Reset demo** deletes a copy at once, and a restart of the server deletes them all.
 - Search engines are told not to list the demo.
+
+## What it uses
+
+| Limit | Value |
+| --- | --- |
+| Copies at once | 100. The one unused for longest makes room, if that is 10 minutes or more |
+| Uploaded files | 3 for each copy, 1 MB each, and 50 MB for everyone together |
+| Database | 1 MB for each copy |
+
+A visitor who signs in uses about half a megabyte. Looking at the sign-in page uses nothing. Even a full demo stays under about 200 MB.
 
 Nothing needs to be kept, so a free host that deletes files on restart is fine.
 

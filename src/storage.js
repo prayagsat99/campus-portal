@@ -10,6 +10,7 @@ const KEY = /^[a-f0-9]{32}\.(webp|png|jpg|pdf|zip|docx)$/;
 
 /** Saves under a random name, so nothing a user types ever becomes a file path. */
 export async function save(buffer, ext) {
+  store().allow?.(buffer.length); // the public demo limits how much a visitor can store
   const key = randomBytes(16).toString('hex') + ext;
   await writeFile(file(key), buffer, { flag: 'wx' });
   return key;
