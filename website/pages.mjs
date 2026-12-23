@@ -58,7 +58,23 @@ const brandSection = (s, up, icon) => `<section class="band" id="brand"><div cla
 <div class="btns"><a class="btn" href="${up}docs/branding/">How to rebrand it</a><a class="btn" href="${up}docs/start-fresh/">Start with your own data</a></div></div></section>`;
 const HIRE = [['monitor', 'Custom web apps', 'Planned, designed and built for your college, business or idea.'], ['briefcase', 'Paid projects', 'Your own requirements, or this portal extended to fit them.'], ['file-text', 'Documentation', 'Setup guides, user manuals and technical documents for the work.']];
 const mail = (s, subject, lines) => `mailto:${s.contactEmail}?subject=${encodeURIComponent(`[${s.name}] ${subject}`)}&amp;body=${encodeURIComponent(lines.join('\r\n\r\n\r\n'))}`;
-const hire = (s, up, icon, h = 'h2') => `<div class="hire" id="custom-work"><div><${h}>Need something built for you?</${h}><p>I take on custom web apps and paid projects, documentation included. Tell me what you need.</p><a class="btn primary" href="${mail(s, 'Custom work', ['What I need built:', 'Who will use it:', 'Documentation needed:', 'When I need it:', 'Budget, if you have one:'])}">${icon('mail', up)}Tell me what you need</a></div>
+// The contact form works on Netlify, which reads it from the page and emails each message. See contactForm in the README.
+const TOPICS = ['Doubt', 'Module request', 'Support', 'Custom work or paid project', 'Something else'];
+const writeForm = (s, up, icon) => `<section class="write" id="write"><h2>Write to me</h2><p>You don’t need an email app. I’ll answer to the address you give.</p>
+<form name="contact" method="post" action="${up}contact/sent/" data-netlify="true" netlify-honeypot="company-site">
+<input type="hidden" name="form-name" value="contact"><input type="hidden" name="subject" data-remove-prefix value="[${s.name}] New message from the website">
+<p class="hp" aria-hidden="true"><label>Leave this empty <input name="company-site" tabindex="-1" autocomplete="off"></label></p>
+<div class="two"><p><label for="w-name">Your name</label><input id="w-name" name="name" autocomplete="name" maxlength="80" required></p>
+<p><label for="w-email">Your email address</label><input id="w-email" name="email" type="email" autocomplete="email" maxlength="160" required></p></div>
+<p><label for="w-topic">What is it about?</label><select id="w-topic" name="topic">${TOPICS.map((t) => `<option>${t}</option>`).join('')}</select></p>
+<p><label for="w-message">Your message</label><span class="hint" id="w-hint">For a doubt, say what you tried and what happened. For a module or paid work, say who will use it, what it should do and when you need it.</span><textarea id="w-message" name="message" rows="7" maxlength="5000" aria-describedby="w-hint" required></textarea></p>
+<p class="tiny">Please never send passwords, activation codes or real student records. The <a href="${up}privacy/#when-you-write-to-me">privacy page</a> says what happens to your message.</p>
+<button class="btn primary">${icon('mail', up)}Send message</button></form></section>`;
+export const sent = ({ site: s, icon }) => ({
+  title: `Message sent | ${s.name}`, description: `Your message to the developer of ${s.name}, the free college management system, was sent. You will get an answer by email.`, index: false,
+  body: (up) => `<main id="main" class="wrap page"><h1>Thank you, your message was sent</h1><p class="lead">I’ll answer to the email address you gave, as soon as I can. If you don’t see an answer, check your spam folder too.</p><p class="btns"><a class="btn primary" href="${up}docs/">Open the manual</a><a class="btn" href="${up}">Back to the home page</a></p></main>`,
+});
+const hire = (s, up, icon, h = 'h2') => `<div class="hire" id="custom-work"><div><${h}>Need something built for you?</${h}><p>I take on custom web apps and paid projects, documentation included. Tell me what you need.</p>${s.contactForm ? `<a class="btn primary" href="${up}contact/?topic=3#write" data-topic="3">${icon('mail', up)}Tell me what you need</a></div>` : `<a class="btn primary" href="${mail(s, 'Custom work', ['What I need built:', 'Who will use it:', 'Documentation needed:', 'When I need it:', 'Budget, if you have one:'])}">${icon('mail', up)}Tell me what you need</a></div>`}
 <ul>${HIRE.map(([i, t, d]) => `<li>${icon(i, up)}<span><b>${t}</b>${d}</span></li>`).join('')}</ul></div>`;
 const demoBtn = (s, up, cls = '') => s.demoUrl ? `<a class="btn ${cls}" href="${s.demoUrl}" rel="noopener">Try the live demo</a>` : `<a class="btn ${cls}" href="${up}demo/">Live demo: coming soon</a>`;
 
@@ -156,12 +172,12 @@ const ASKS = [
 ];
 export const contact = ({ site: s, icon }, crumbs) => ({
   title: `Contact: Doubts, New Modules and Custom Work | ${s.name}`,
-  description: `Email the developer of ${s.name}, the free college management system: ask a doubt, request a module, get support or order a custom web app.`,
+  description: `Write to the developer of ${s.name}, the free college management system: ask a doubt, request a module, get support or order a custom web app.`,
   data: [crumbs([['Home', ''], ['Contact', 'contact/']])],
-  body: (up) => `<main id="main" class="wrap page"><h1>How can I help?</h1><p class="lead">Choose what you need. Your email app opens with a few short questions to fill in.</p>
-<div class="panels">${ASKS.map(([c, i, t, d, subject, lines, button, [a, h, l]]) => `<section class="feature c-${c}"><h2>${icon(i, up, 'chip')}${t}</h2><p>${d}</p><p class="hint">${a} <a href="${up}${h}">${l}</a>.</p><a class="btn solid" href="${mail(s, subject, lines)}">${icon('mail', up)}${button}</a></section>`).join('')}</div>
+  body: (up) => `<main id="main" class="wrap page"><h1>How can I help?</h1><p class="lead">${s.contactForm ? 'Use the form, or choose a topic below to write from your own email app.' : 'Choose what you need. Your email app opens with a few short questions to fill in.'}</p>
+${s.contactForm ? writeForm(s, up, icon) : ''}<div class="panels">${ASKS.map(([c, i, t, d, subject, lines, button, [a, h, l]]) => `<section class="feature c-${c}"><h2>${icon(i, up, 'chip')}${t}</h2><p>${d}</p><p class="hint">${a} <a href="${up}${h}">${l}</a>.</p><a class="btn solid" href="${mail(s, subject, lines)}">${icon('mail', up)}${button}</a></section>`).join('')}</div>
 ${hire(s, up, icon)}
-<p class="lead">No email app on this device? Write to <b class="addr">${s.contactEmail}</b> <button type="button" class="linky" data-copy="${s.contactEmail}">Copy the address</button></p>
+<p class="lead">${s.contactForm ? 'You can also write to' : 'No email app on this device? Write to'} <b class="addr">${s.contactEmail}</b> <button type="button" class="linky" data-copy="${s.contactEmail}">Copy the address</button></p>
 <p class="lead">Please never send passwords, activation codes or real student records. See the <a href="${up}privacy/">privacy page</a>.</p></main>`,
 });
 

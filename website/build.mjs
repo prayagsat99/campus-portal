@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { marked } from 'marked';
 import { DIAGRAMS } from './diagrams.mjs';
 import { sprite, useSprite, icon, scene, flow } from './art.mjs';
-import { home, download, demo, contact, legal, notFoundPage, FEATURES, ROLES, ROADMAP, DONATE_FOR } from './pages.mjs';
+import { home, download, demo, contact, sent, legal, notFoundPage, FEATURES, ROLES, ROADMAP, DONATE_FOR } from './pages.mjs';
 
 const here = import.meta.dirname, root = join(here, '..'), dist = join(here, 'dist'), read = (p) => readFileSync(p, 'utf8');
 const site = JSON.parse(read(join(here, 'site.config.json')));
@@ -89,7 +89,7 @@ function donateBox(up) {
   return `<dialog class="ask" id="ask" aria-labelledby="ask-t"><form method="dialog"><button class="shut" aria-label="Close">${icon('x', up)}</button></form><div class="ask-art">${icon('graduation-cap', up)}<svg class="link" viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h52M48 1l6 5-6 5"/></svg>${icon('heart', up)}<svg class="link" viewBox="0 0 60 12" aria-hidden="true"><path d="M2 6h52M48 1l6 5-6 5"/></svg>${icon('users', up)}</div>
 <div class="ask-in"><h2 id="ask-t">Keep it free for the next student</h2><p id="ask-why">${esc(site.name)} grew out of a student’s own college project. It is free, with no ads and no sign-up. If it helped you, you can help the next person.</p>
 <ul>${DONATE_FOR.map(([i, t]) => `<li>${icon(i, up)}${t}</li>`).join('')}</ul>
-<div class="btns"><a class="btn primary" href="${site.donateUrl}" ${out} data-paid>${icon('heart', up)}Donate with PayPal</a><form method="dialog"><button class="btn">Close</button></form></div><p class="tiny">Any amount you like, in US dollars. PayPal opens in a new tab and handles the payment. Donations are voluntary (<a href="${up}terms/#payments-and-donations">terms</a>).</p>
+<div class="btns"><a class="btn primary" href="${site.donateUrl}" ${out} data-paid>${icon('heart', up)}Donate with PayPal</a><form method="dialog"><button class="btn">Close</button></form></div><p class="tiny">Any amount you like, in US dollars. PayPal opens in a new tab and handles the payment.</p>
 <p class="tiny">Can’t donate? That’s fine. <button type="button" class="linky" data-share>Copy the link for a classmate</button></p></div></dialog>`;
 }
 /** Wraps a page body with the head, header and footer. path: '' for home, 'docs/x/' for others. */
@@ -142,7 +142,7 @@ writeFileSync(join(dist, 'search.json'), JSON.stringify(search));
 
 // ---- Home, download, demo
 const tools = { site, shot, esc, render, icon, scene, out };
-write('', home(tools)); write('download/', download(tools, crumbs)); write('demo/', demo(tools, crumbs)); if (site.contactEmail) write('contact/', contact(tools, crumbs));
+write('', home(tools)); write('download/', download(tools, crumbs)); write('demo/', demo(tools, crumbs)); if (site.contactEmail) { write('contact/', contact(tools, crumbs)); if (site.contactForm) write('contact/sent/', sent(tools)); }
 for (const l of ['terms', 'privacy']) write(`${l}/`, legal(tools, crumbs, l, read(join(here, 'legal', `${l}.md`)).replaceAll('\r\n', '\n')));
 write('', { ...notFoundPage(tools), file: '404.html', index: false });
 
@@ -150,7 +150,7 @@ if (site.siteUrl) writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" 
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${site.siteUrl ? `Sitemap: ${site.siteUrl}/sitemap.xml\n` : ''}`);
 writeFileSync(join(dist, '.nojekyll'), '');
 // Read by Netlify and Cloudflare Pages; other hosts ignore it.
-writeFileSync(join(dist, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/site.*\n  Cache-Control: public, max-age=31536000, immutable\n/icons.*\n  Cache-Control: public, max-age=31536000, immutable\n/shots/*\n  Cache-Control: public, max-age=86400\n`);
+writeFileSync(join(dist, '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action ${site.contactForm ? "'self'" : "'none'"}; base-uri 'none'; frame-ancestors 'none'\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/site.*\n  Cache-Control: public, max-age=31536000, immutable\n/icons.*\n  Cache-Control: public, max-age=31536000, immutable\n/shots/*\n  Cache-Control: public, max-age=86400\n`);
 const unused = readdirSync(join(here, 'static/shots')).map((f) => f.replace('.webp', '')).filter((f) => !f.endsWith('-sm') && !usedShots.has(f)); if (unused.length) console.log('Screenshots not used:', unused.join(', '));
 console.log(`${pages.length} pages built.`);
 for (const [k, why] of [['siteUrl', 'no canonical links, sitemap or sharing previews'], ['demoUrl', 'the demo is shown as coming soon'], ['sourceUrl', 'no link to the source code'], ['developerUrl', 'no link to the developer on GitHub'], ['contactEmail', 'no contact page'], ['donateUrl', 'no donate button']]) if (!site[k]) console.log(`  ${k} is empty in site.config.json: ${why}`);

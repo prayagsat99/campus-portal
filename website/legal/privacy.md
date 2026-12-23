@@ -1,6 +1,6 @@
 This page explains what happens to your information on this website, in the live demo and in copies that other people run. “I” and “me” mean the developer of {{name}}.
 
-> **In short.** This website has no accounts, no advertising, no analytics and no tracking cookies. Your details reach me only if you email me or donate.
+> **In short.** This website has no accounts, no advertising, no analytics and no tracking cookies. Your details reach me only if you write to me or donate.
 
 ## This website
 
@@ -19,9 +19,11 @@ This page explains what happens to your information on this website, in the live
 
 The hosting company may also keep its own technical records.
 
-## When you email me
+## When you write to me
 
-I receive your email address and whatever you write. I use them to answer you and to do any work we agree on. I don’t sell them or use them for advertising. Please don’t send passwords, activation codes or real student records.
+If you use the contact form, I receive the name, email address, topic and message you enter. Netlify, the company that hosts this website, checks the message for spam, stores a copy and sends it to me by email. If you email me directly, I receive your email address and whatever you write.
+
+I use them to answer you and to do any work we agree on. I don’t sell them or use them for advertising. Please don’t send passwords, activation codes or real student records.
 
 ## When you donate
 
@@ -33,7 +35,7 @@ The portal keeps its data on the server of whoever installed it. It sends nothin
 
 ## Under 18?
 
-You can read, download and learn without giving any details. Please ask a parent or guardian before you email me or donate.
+You can read, download and learn without giving any details. Please ask a parent or guardian before you write to me or donate.
 
 ## Your choices
 

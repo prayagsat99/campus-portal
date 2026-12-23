@@ -19,7 +19,7 @@ for (const [file, h] of html) {
   const urls = [...h.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]).concat([...h.matchAll(/srcset="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((x) => x.trim().split(' ')[0])));
   for (const u of urls) {
     if (/^(https?:|mailto:|data:)/.test(u)) continue; links++;
-    let [path, hash] = u.split('#'); const root404 = name === '404.html'; if (root404) path = path.replace(prefix, '/'); const base = root404 ? dist : dirname(file); let to = path ? join(base, decodeURI(path)) : file;
+    let [path, hash] = u.split('#'); path = path.split('?')[0]; const root404 = name === '404.html'; if (root404) path = path.replace(prefix, '/'); const base = root404 ? dist : dirname(file); let to = path ? join(base, decodeURI(path)) : file;
     if (existsSync(to) && statSync(to).isDirectory()) to = join(to, 'index.html');
     if (!existsSync(to)) { bad(name, `broken link ${u}`); continue; }
     if (to.endsWith('.svg') && !svg.has(to)) svg.set(to, readFileSync(to, 'utf8'));

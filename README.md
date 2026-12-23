@@ -182,6 +182,7 @@ npm run shots    # retakes every screenshot (needs Edge or Chrome)
 | `sourceUrl` | Source code repository |
 | `developerUrl` | Developer’s GitHub profile |
 | `contactEmail` | Public address for doubts, module requests and support. Turns on the contact page |
+| `contactForm` | `true` adds a contact form. It works on Netlify only: turn on form detection there and add an email notification. Use `false` on other hosts |
 | `donateUrl` | Donation page |
 
 **Donations.** The donation message opens by itself once in each visit, about ten seconds after someone arrives. After a click on Donate it stays away for a year. This is remembered in the visitor’s own browser and nothing is sent anywhere.

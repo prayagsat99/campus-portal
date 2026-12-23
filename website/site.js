@@ -68,6 +68,14 @@ document.addEventListener('click', (e) => { if (mega.open && (!mega.contains(e.t
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mega.open) { mega.open = false; mega.querySelector('summary').focus(); } });
 mega.addEventListener('focusout', (e) => { if (e.relatedTarget && !mega.contains(e.relatedTarget)) mega.open = false; });
 
+// Links about a topic choose it in the contact form.
+const topic = $('#w-topic');
+if (topic) {
+  const pick = (n) => { if (topic.options[n]) topic.selectedIndex = n; };
+  pick(new URLSearchParams(location.search).get('topic') ?? 0);
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-topic]'); if (a) { e.preventDefault(); pick(a.dataset.topic); $('#write').scrollIntoView(); $('#w-name').focus({ preventScroll: true }); } });
+}
+
 // The donation message opens by itself once in each visit, a few seconds after someone arrives. After a click on Donate
 // it stays away for a year. Both are remembered in the visitor's own browser, and nothing is sent anywhere.
 const ask = $('#ask');
@@ -75,11 +83,12 @@ if (ask) {
   const WAIT = 10e3, YEAR = 365 * 864e5, read = (box, k) => { try { return Number(box()[k]) || 0; } catch { return 0; } }, keep = (box, k, v) => { try { box()[k] = v; } catch { /* storage is switched off */ } };
   const visit = () => sessionStorage, always = () => localStorage;
   let shown = read(visit, 'asked') > 0; const began = read(visit, 'began') || Date.now(); keep(visit, 'began', began);
+  const writing = () => [...document.querySelectorAll('.write [required]')].some((x) => x.value);
   const open = (title) => { if (title) $('#ask-t').textContent = title; shown = true; keep(visit, 'asked', 1); if (!ask.open) ask.showModal(); };
   const offer = (title) => {
     if (shown || Date.now() < read(always, 'gave-until')) return;
-    // Wait while someone is typing, reading the menu or looking at a larger picture.
-    if (document.hidden || $('dialog[open]') || mega.open || document.activeElement?.matches('input,textarea,select')) return void setTimeout(offer, 4000, title);
+    // Wait while someone is typing, has begun a message, reads the menu or looks at a larger picture.
+    if (document.hidden || $('dialog[open]') || mega.open || document.activeElement?.matches('input,textarea,select') || writing()) return void setTimeout(offer, 4000, title);
     open(title);
   };
   setTimeout(offer, Math.max(1500, began + WAIT - Date.now()));
