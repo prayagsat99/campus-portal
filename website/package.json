@@ -1,0 +1,17 @@
+{
+  "name": "campus-portal-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node scripts/check.mjs",
+    "shots": "node scripts/shots.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "marked": "^18.4.4"
+  }
+}
