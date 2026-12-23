@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://campusportal.prayagsat.com/"><img src="https://raw.githubusercontent.com/prayagsat99/campus-portal/main/website/static/og.jpg" alt="Campus Portal, a free college management system with full source code" width="820"></a>
+<a href="https://campusportal.prayagsat.com/"><img src="https://raw.githubusercontent.com/prayagsat99/campus-portal/main/.github/cover.webp" alt="Campus Portal, a free college management system with full source code" width="820"></a>
 
 # Campus Portal
 

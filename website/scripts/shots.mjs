@@ -6,7 +6,6 @@ import { spawn } from 'node:child_process';
 import { writeFileSync, mkdtempSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
 
 const root = join(import.meta.dirname, '../..'), out = join(root, 'website/static/shots'), only = process.argv[2] && new RegExp(process.argv[2]), PORT = 3391, base = `http://127.0.0.1:${PORT}`;
 const browser = [process.env.BROWSER, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => p && existsSync(p));
@@ -124,13 +123,6 @@ const last = byRole.get('admin-last'); byRole.delete('admin-last');
 if (byRole.has('2A')) { await role('2A', byRole.get('2A')); byRole.delete('2A'); }
 await Promise.all([...byRole].map(([r, l]) => role(r, l)));
 if (last) await role('admin-last', last); // switches a module off for its picture, so nothing else may be running
-if (!only || only.test('og')) { // the picture shown when a link is shared
-  const { targetId } = await cmd('Target.createTarget', { url: 'about:blank' }), { sessionId: s } = await cmd('Target.attachToTarget', { targetId, flatten: true });
-  await cmd('Page.enable', {}, s); await cmd('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false }, s);
-  await new Promise((r) => { loads.set(s, r); cmd('Page.navigate', { url: pathToFileURL(join(root, 'website/scripts/og.html')).href }, s); });
-  await new Promise((r) => setTimeout(r, 400));
-  const { data } = await cmd('Page.captureScreenshot', { format: 'jpeg', quality: 86 }, s); writeFileSync(join(root, 'website/static/og.jpg'), Buffer.from(data, 'base64'));
-}
 console.log(`${chosen.length} screenshots`, failures.length ? `\nPROBLEMS\n${failures.join('\n')}` : 'all fine');
 await cmd('Browser.close').catch(() => {}); server.kill();
 setTimeout(() => { for (const d of [data, prof]) try { rmSync(d, { recursive: true, force: true }); } catch { /* still closing */ } process.exit(failures.length ? 1 : 0); }, 800);
