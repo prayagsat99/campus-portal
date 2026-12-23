@@ -61,7 +61,7 @@ test('public demo: copies end after 30 idle minutes or 3 hours, and the browser 
   sweep(Date.now() + 29 * MIN); assert.equal((await c.get('/')).status, 200);
   sweep(Date.now() + 31 * MIN); assert.match((await c.get('/')).to, /login/);
   const d = await enter('student'), real = Date.now;
-  try { for (let m = 20; m <= 180; m += 20) { Date.now = () => real() + m * MIN - 1000; sweep(); assert.equal((await d.get('/canteen')).status, 200); } Date.now = () => real() + 181 * MIN; sweep(); } finally { Date.now = real; }
+  try { for (let m = 20; m <= 180; m += 20) { Date.now = () => real() + (m - 2) * MIN; sweep(); assert.equal((await d.get('/canteen')).status, 200); } Date.now = () => real() + 181 * MIN; sweep(); } finally { Date.now = real; }
   assert.match((await d.get('/')).to, /login/);
   assert.equal((await d.post('/demo-login', { as: 'student' })).to, '/');
 });

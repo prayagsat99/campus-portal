@@ -1,14 +1,54 @@
+<div align="center">
+
+<a href="https://college-campus-portal.netlify.app/"><img src="https://raw.githubusercontent.com/prayagsat99/campus-portal/main/website/static/og.jpg" alt="Campus Portal, a free college management system with full source code" width="820"></a>
+
 # Campus Portal
 
-A white-label portal for colleges. Staff share notes; students order prints and canteen food, raise complaints and vote in class elections. You set the name, logo, colour, currency and time zone.
+**A free, white-label college management system in Node.js and SQLite.**<br>
+Notes, printing, canteen orders, complaints and class elections, for eight kinds of user.
 
-It runs on Node.js and SQLite. There is one small dependency, no build step and no separate database server.
+[![Tests](https://github.com/prayagsat99/campus-portal/actions/workflows/test.yml/badge.svg)](https://github.com/prayagsat99/campus-portal/actions/workflows/test.yml)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-0b6b57)](LICENSE)
+[![Node.js 22.13 or newer](https://img.shields.io/badge/Node.js-22.13%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![SQLite](https://img.shields.io/badge/SQLite-built%20in-003B57?logo=sqlite&logoColor=white)](https://sqlite.org)
+[![One dependency](https://img.shields.io/badge/dependencies-1-0b6b57)](package.json)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-a8325e)](CONTRIBUTING.md)
+
+[**Website**](https://college-campus-portal.netlify.app/) · [**Download**](https://college-campus-portal.netlify.app/download/) · [**Manual**](https://college-campus-portal.netlify.app/docs/) · [**Project guide**](https://college-campus-portal.netlify.app/docs/mini-project/) · [**Donate**](https://www.paypal.com/ncp/payment/XZCRAH9GC96HN)
+
+</div>
+
+Staff share notes. Students order prints and canteen food, raise complaints and vote in class elections. You set the name, logo, colour, currency and time zone. There is one small dependency, no build step and no separate database server.
+
+> **Live demo: coming soon.** Until then, the portal starts on your own computer with sample data in a few minutes.
+
+## What you get
+
+| | |
+| --- | --- |
+| 📚 **Notes** | Lecturers share files with the right classes; students download them |
+| 🖨️ **Printing** | Students order printed notes; the print desk works in batches |
+| 🍽️ **Canteen** | Menu, cart, kitchen queue and QR code menus |
+| 💬 **Complaints** | Sent to the right person, with replies and a clear status |
+| 🗳️ **Elections** | Candidates, approval, secret voting and results |
+| 🎨 **White label** | Your name, logo and colour, with no mention of anyone else |
+| 🧩 **Modules** | Switch any of the five on or off without losing data |
+| 📖 **Manual** | A step-by-step manual with screenshots, for beginners too |
+
+<table>
+<tr><td width="50%"><img src="https://raw.githubusercontent.com/prayagsat99/campus-portal/main/website/static/shots/role-admin.webp" alt="Administrator home page"><br><b>Administrator</b></td><td width="50%"><img src="https://raw.githubusercontent.com/prayagsat99/campus-portal/main/website/static/shots/role-student.webp" alt="Student home page"><br><b>Student</b></td></tr>
+<tr><td><img src="https://raw.githubusercontent.com/prayagsat99/campus-portal/main/website/static/shots/role-canteen.webp" alt="Kitchen queue in the canteen"><br><b>Canteen</b></td><td><img src="https://raw.githubusercontent.com/prayagsat99/campus-portal/main/website/static/shots/role-print.webp" alt="Print desk with orders"><br><b>Print desk</b></td></tr>
+</table>
+
+## Doing a college project?
+
+Learn from the [project guide](https://college-campus-portal.netlify.app/docs/mini-project/), then add your own layers on top. It covers the ER diagram, how the code fits together, viva questions and ideas for extensions.
 
 ## Start
 
 You need [Node.js](https://nodejs.org) 22.13 or newer.
 
-**From the download zip:** double-click `start-windows.bat`, or run `sh start-mac-linux.command`.
+**From the [download zip](https://college-campus-portal.netlify.app/download/):** unzip it, then double-click `start-windows.bat`, or run `sh start-mac-linux.command`.
 
 **From the source code:**
 
@@ -138,7 +178,7 @@ npm run shots    # retakes every screenshot (needs Edge or Chrome)
 | In `site.config.json` | What it does |
 | --- | --- |
 | `siteUrl` | Address of the website. Needed for the sitemap and link previews |
-| `demoUrl` | Live demo, for the “Try the live demo” buttons |
+| `demoUrl` | Live demo, for the “Try the live demo” buttons. Empty shows “coming soon” |
 | `sourceUrl` | Source code repository |
 | `developerUrl` | Developer’s GitHub profile |
 | `contactEmail` | Public address for doubts, module requests and support. Turns on the contact page |
@@ -148,8 +188,18 @@ npm run shots    # retakes every screenshot (needs Edge or Chrome)
 
 `website/dist` works on any static host, including in a sub-folder. `.github/workflows/website.yml` publishes it to GitHub Pages when you start it by hand.
 
+## Contribute and support
+
+Feel free to contribute, so that we can keep all the systems up and running smoothly.
+
+- **Code:** read [CONTRIBUTING.md](CONTRIBUTING.md), then open a pull request.
+- **Problems and ideas:** [open an issue](https://github.com/prayagsat99/campus-portal/issues/new/choose).
+- **Donations:** [donate with PayPal](https://www.paypal.com/ncp/payment/XZCRAH9GC96HN). Any amount helps, and nothing is locked if you don’t.
+- **Doubts, new modules or custom paid work:** [hello@prayagsat.com](mailto:hello@prayagsat.com).
+- **Security problems:** please report them privately. See [SECURITY.md](SECURITY.md).
+
 ## Licence
 
-[MIT](LICENSE).
+[MIT](LICENSE). The software comes as it is, without a guarantee, and whoever runs a copy is responsible for it and its data. See the [terms and disclaimer](https://college-campus-portal.netlify.app/terms/).
 
 Third-party assets are listed in [CREDITS.md](CREDITS.md).

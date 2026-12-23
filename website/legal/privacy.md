@@ -11,6 +11,7 @@ This page explains what happens to your information on this website, in the live
 
 ## The live demo
 
+{{demoNote}}
 - When you sign in, you get a private copy of made-up data. It is deleted after 30 minutes without use, and after 3 hours at the latest.
 - It uses only the cookies it needs: to find your copy, keep you signed in and show messages.
 - Your IP address is kept in memory for a few hours at most, to stop someone from starting too many demos or guessing passwords. It isn’t written to the demo’s files.

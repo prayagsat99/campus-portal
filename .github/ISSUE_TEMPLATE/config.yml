@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the manual
+    url: https://college-campus-portal.netlify.app/docs/
+    about: Installing, using and changing the portal, with screenshots.
+  - name: Ask a doubt or discuss paid work
+    url: https://college-campus-portal.netlify.app/contact/
+    about: Write by email about doubts, new modules or custom projects.

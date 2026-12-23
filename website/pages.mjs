@@ -60,7 +60,7 @@ const HIRE = [['monitor', 'Custom web apps', 'Planned, designed and built for yo
 const mail = (s, subject, lines) => `mailto:${s.contactEmail}?subject=${encodeURIComponent(`[${s.name}] ${subject}`)}&amp;body=${encodeURIComponent(lines.join('\r\n\r\n\r\n'))}`;
 const hire = (s, up, icon, h = 'h2') => `<div class="hire" id="custom-work"><div><${h}>Need something built for you?</${h}><p>I take on custom web apps and paid projects, documentation included. Tell me what you need.</p><a class="btn primary" href="${mail(s, 'Custom work', ['What I need built:', 'Who will use it:', 'Documentation needed:', 'When I need it:', 'Budget, if you have one:'])}">${icon('mail', up)}Tell me what you need</a></div>
 <ul>${HIRE.map(([i, t, d]) => `<li>${icon(i, up)}<span><b>${t}</b>${d}</span></li>`).join('')}</ul></div>`;
-const demoBtn = (s, up, cls = '') => s.demoUrl ? `<a class="btn ${cls}" href="${s.demoUrl}" rel="noopener">Try the live demo</a>` : `<a class="btn ${cls}" href="${up}demo/">See the demo tour</a>`;
+const demoBtn = (s, up, cls = '') => s.demoUrl ? `<a class="btn ${cls}" href="${s.demoUrl}" rel="noopener">Try the live demo</a>` : `<a class="btn ${cls}" href="${up}demo/">Live demo: coming soon</a>`;
 
 export const home = ({ site: s, shot, icon, scene, out }) => ({
   title: `Free College Management System in Node.js with Source Code | ${s.name}`,
@@ -109,7 +109,7 @@ ${brandSection(s, up, icon)}
 ${s.contactEmail ? `<section class="band"><div class="wrap">${hire(s, up, icon)}</div></section>` : ''}
 
 <section class="band"><div class="wrap"><h2>Questions people ask</h2><div class="qa">${QA.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>${s.contactEmail ? `<p class="stuck">${icon('mail', up)}<span>Your question isn’t here? <a href="${up}contact/">Ask a doubt or request a module</a>.</span></p>` : ''}</div></section>
-${s.donateUrl ? `<section class="band" id="support"><div class="wrap"><div class="support"><div><h2>Did it help you?</h2><p>${s.name} grew out of a student’s own college project. It is free and stays free. If it saved you time, a donation of any size helps the next student. Nothing is locked if you don’t.</p></div><ul class="ticks">${DONATE_FOR.map(([i, t]) => `<li>${icon(i, up)}${t}</li>`).join('')}</ul><div class="btns"><a class="btn primary" href="${s.donateUrl}" ${out} data-paid>${icon('heart', up)}Donate with PayPal</a>${s.developerUrl ? `<a class="btn" href="${s.developerUrl}" ${out}>${icon('github', up)}Developer on GitHub</a>` : ''}</div></div></div></section>` : ''}</main>`,
+${s.donateUrl ? `<section class="band" id="support"><div class="wrap"><div class="support"><div><h2>Did it help you?</h2><p>${s.name} grew out of a student’s own college project. It is free and stays free. If it saved you time, a donation of any size helps the next student. Nothing is locked if you don’t.</p><p>Feel free to contribute, so that we can keep all the systems up and running smoothly.${s.sourceUrl ? ` You can also <a href="${s.sourceUrl}" ${out}>help with the code</a>.` : ''}</p></div><ul class="ticks">${DONATE_FOR.map(([i, t]) => `<li>${icon(i, up)}${t}</li>`).join('')}</ul><div class="btns"><a class="btn primary" href="${s.donateUrl}" ${out} data-paid>${icon('heart', up)}Donate with PayPal</a>${s.developerUrl ? `<a class="btn" href="${s.developerUrl}" ${out}>${icon('github', up)}Developer on GitHub</a>` : ''}</div></div></div></section>` : ''}</main>`,
 });
 
 export const download = ({ site: s, render }, crumbs) => ({
@@ -136,11 +136,12 @@ const WALKS = [
   ['hod', 'Head of department', 'hod', ['Open <b>Classes &amp; subjects</b> and change who teaches a subject.', 'Open <b>Elections</b> and approve a nomination.'], 'docs/elections-staff/'],
   ['facilities', 'Facilities', 'facilities', ['Open <b>Complaints</b>. Only complaints about facilities are listed.', 'Reply to one and mark it as resolved.'], 'docs/complaints-staff/'],
 ];
-export const demo = ({ site: s, shot, icon }, crumbs) => ({
+export const demo = ({ site: s, shot, icon, out }, crumbs) => ({
   title: `Demo Accounts and Tour of the College Management System | ${s.name}`,
   description: 'Try the college management system as a student, lecturer, HOD, principal, administrator, canteen, print desk or facilities user. Demo logins and a short tour for each role.',
   data: [crumbs([['Home', ''], ['Demo', 'demo/']])],
   body: (up) => `<main id="main" class="wrap page"><h1>Try it as all eight people</h1><p class="lead">${s.demoUrl ? 'Open the live demo and choose a role on the sign-in page. You get a private copy, so change anything you like. It is deleted 30 minutes after you stop using it, or after 3 hours at the latest. Please don’t enter real personal details.' : 'Download the portal and choose a role on the sign-in page. Everyone in the demo is made up, so change anything you like.'}</p>
+${s.demoUrl ? '' : `<div class="call soon"><p><b>The live demo is coming soon.</b> Soon you’ll be able to try the portal here without installing anything. Until then, download it and use the accounts below on your own computer.</p>${s.donateUrl ? `<p>Feel free to <a href="${s.donateUrl}" ${out} data-paid>contribute</a>, so that we can keep all the systems up and running smoothly.</p>` : ''}</div>`}
 <p class="btns">${s.demoUrl ? `<a class="btn primary" href="${s.demoUrl}" rel="noopener">Open the live demo</a>` : ''}<a class="btn${s.demoUrl ? '' : ' primary'}" href="${up}download/">${s.demoUrl ? 'Download it instead' : 'Download it'}</a></p>
 <div class="scroll"><table class="list"><thead><tr><th scope="col">Role</th><th scope="col">Username</th><th scope="col">Password</th></tr></thead><tbody>${WALKS.map((w) => `<tr><td><a class="role" href="#${w[0]}">${icon(look(w[0]), up)}${w[1]}</a></td><td><code>${w[2]}</code></td><td><code>demo1234</code></td></tr>`).join('')}</tbody></table></div>
 <p class="lead">To try student sign-up, choose <b>Activate your account</b> and enter register number <code>DEMO100</code> with code <code>TRYCAMPUS</code>.</p>

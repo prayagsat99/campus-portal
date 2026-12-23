@@ -1,0 +1,25 @@
+name: Something doesn’t work
+description: Report a fault in the portal, website or manual
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please don’t include real student records or passwords. Report security problems by email instead (see SECURITY.md).
+  - type: textarea
+    id: happened
+    attributes: { label: What happened?, description: Paste any message you see. }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to see it, placeholder: "1. Sign in as a student\n2. Open Canteen\n3. ..." }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What did you expect? }
+  - type: dropdown
+    id: system
+    attributes: { label: Your computer, options: [Windows, Mac, Linux, Docker, Something else] }
+    validations: { required: true }
+  - type: input
+    id: node
+    attributes: { label: Node.js version, description: Run "node --version" to see it., placeholder: v24.0.0 }

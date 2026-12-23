@@ -1,0 +1,18 @@
+name: Suggest an idea or module
+description: Something new, or a better way to do something
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes: { label: What is it for?, description: "Who needs it, and what can’t they do today?" }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: Your idea }
+    validations: { required: true }
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to help build it?
+      options:
+        - label: "Yes, I’d like to try"

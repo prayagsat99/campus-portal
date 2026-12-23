@@ -30,6 +30,7 @@ You are responsible for your own work and for following your college’s rules. 
 
 ## The live demo
 
+{{demoNote}}
 - The demo is for trying things out. Don’t enter real personal details, passwords you use elsewhere or confidential files.
 - Everything you enter is temporary and is deleted automatically. It can’t be recovered.
 - Don’t upload anything unlawful or harmful, and don’t try to break or overload the demo.
